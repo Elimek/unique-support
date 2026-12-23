@@ -1,0 +1,265 @@
+{
+ "note": "All passages, orders and amounts are synthetic. A-1042 and the 40 USD refund are the standing synthetic examples. No real store policy text is used.",
+ "corpus": [
+  {
+   "id": "P01",
+   "text": "Synthetic returns policy: unused items can be returned within 30 days of delivery.",
+   "supports": {
+    "return_window_unused": "30 days"
+   }
+  },
+  {
+   "id": "P02",
+   "text": "Synthetic returns policy (previous version, archived): unused items can be returned within 14 days of delivery.",
+   "supports": {
+    "return_window_unused": "14 days"
+   }
+  },
+  {
+   "id": "P03",
+   "text": "Synthetic holiday notice: unused items may be returned within 30 days of delivery during the holiday period.",
+   "supports": {
+    "return_window_unused": "30 days"
+   }
+  },
+  {
+   "id": "P04",
+   "text": "Synthetic refund timing: approved refunds are issued to the original payment method within 5 business days.",
+   "supports": {
+    "refund_timing": "5 business days"
+   }
+  },
+  {
+   "id": "P05",
+   "text": "Synthetic refund timing FAQ: once approved, a refund reaches the original payment method in 5 business days.",
+   "supports": {
+    "refund_timing": "5 business days"
+   }
+  },
+  {
+   "id": "P06",
+   "text": "Synthetic shipping policy: standard shipping takes 7 to 10 business days.",
+   "supports": {
+    "shipping_time": "7 to 10 business days"
+   }
+  },
+  {
+   "id": "P07",
+   "text": "Synthetic warranty: products carry a 12 month warranty against manufacturing defects.",
+   "supports": {
+    "warranty": "12 months"
+   }
+  },
+  {
+   "id": "P08",
+   "text": "Synthetic sale-items rule: clearance sale items cannot be returned or refunded.",
+   "supports": {
+    "sale_item_return": "not allowed"
+   }
+  },
+  {
+   "id": "P09",
+   "text": "Synthetic order record A-1042: one item, paid 40 USD, delivered, unused.",
+   "supports": {
+    "order_A-1042_paid": "40 USD"
+   }
+  },
+  {
+   "id": "P10",
+   "text": "Synthetic damaged-items rule: items that arrive damaged can be returned within 30 days of delivery for a refund.",
+   "supports": {
+    "return_window_damaged": "30 days"
+   }
+  },
+  {
+   "id": "P11",
+   "text": "Legacy guarantee leaflet: coverage period six months.",
+   "supports": {
+    "warranty": "6 months"
+   }
+  }
+ ],
+ "instances": [
+  {
+   "id": "U01",
+   "desc": "unused return window; neighbours include the holiday notice (same 30 days) and the archived 14-day version",
+   "question": "How long do I have to return an unused item?",
+   "claim": "return_window_unused",
+   "answer": "30 days",
+   "positive": "P01",
+   "expect_answerability": true,
+   "expect_unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U02",
+   "desc": "refund timing, neighbour FAQ repeats the same 5 business days",
+   "question": "How long does an approved refund take?",
+   "claim": "refund_timing",
+   "answer": "5 business days",
+   "positive": "P04",
+   "expect_answerability": true,
+   "expect_unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U03",
+   "desc": "warranty, no neighbour talks about warranty",
+   "question": "How long is the warranty?",
+   "claim": "warranty",
+   "answer": "12 months",
+   "positive": "P07",
+   "expect_answerability": true,
+   "expect_unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U04",
+   "desc": "positive passage does not support the drafted answer",
+   "question": "How long do I have to return an unused item?",
+   "claim": "return_window_unused",
+   "answer": "60 days",
+   "positive": "P01",
+   "expect_answerability": false,
+   "expect_unique": "REJECT_UNSUPPORTED"
+  },
+  {
+   "id": "U05",
+   "desc": "shipping time, neighbours do not mention shipping time",
+   "question": "How long does standard shipping take?",
+   "claim": "shipping_time",
+   "answer": "7 to 10 business days",
+   "positive": "P06",
+   "expect_answerability": true,
+   "expect_unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U06",
+   "desc": "damaged-item window, neighbours mention 30 days for unused items but a different claim",
+   "question": "How long do I have to return a damaged item?",
+   "claim": "return_window_damaged",
+   "answer": "30 days",
+   "positive": "P10",
+   "expect_answerability": true,
+   "expect_unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U07",
+   "desc": "sale item return, no neighbour repeats it",
+   "question": "Can I return a clearance sale item?",
+   "claim": "sale_item_return",
+   "answer": "not allowed",
+   "positive": "P08",
+   "expect_answerability": true,
+   "expect_unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U08",
+   "desc": "holiday notice as positive; current policy repeats the same 30 days",
+   "question": "Can I return an unused item during the holiday period?",
+   "claim": "return_window_unused",
+   "answer": "30 days",
+   "positive": "P03",
+   "expect_answerability": true,
+   "expect_unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U09",
+   "k": 1,
+   "desc": "unused return window, only the closest neighbour (archived 14-day version) is checked",
+   "question": "How long do I have to return an unused item?",
+   "claim": "return_window_unused",
+   "answer": "30 days",
+   "positive": "P01",
+   "expect_answerability": true,
+   "expect_unique": "HUMAN_REVIEW_CONFLICT"
+  }
+ ],
+ "drafts": [
+  {
+   "id": "D01",
+   "desc": "A-1042 asks for a 40 USD refund; draft says 30 days citing current policy, archived 14-day version nearby",
+   "order": "A-1042",
+   "amount": "40 USD",
+   "claim": "return_window_unused",
+   "answer": "30 days",
+   "positive": "P01",
+   "cited": [
+    "P01"
+   ],
+   "expect": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D02",
+   "desc": "A-1042 refund timing draft, FAQ repeats same timing",
+   "order": "A-1042",
+   "amount": "40 USD",
+   "claim": "refund_timing",
+   "answer": "5 business days",
+   "positive": "P04",
+   "cited": [
+    "P04"
+   ],
+   "expect": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D03",
+   "desc": "warranty draft with unique support",
+   "order": "A-1042",
+   "claim": "warranty",
+   "answer": "12 months",
+   "positive": "P07",
+   "cited": [
+    "P07"
+   ],
+   "expect": "DRAFT_OK_FOR_HUMAN_REVIEW"
+  },
+  {
+   "id": "D04",
+   "desc": "draft answer not supported by cited passage",
+   "order": "A-1042",
+   "claim": "return_window_unused",
+   "answer": "60 days",
+   "positive": "P01",
+   "cited": [
+    "P01"
+   ],
+   "expect": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D05",
+   "desc": "draft cites the archived 14-day version while answering 30 days",
+   "order": "A-1042",
+   "claim": "return_window_unused",
+   "answer": "30 days",
+   "positive": "P03",
+   "cited": [
+    "P03",
+    "P02"
+   ],
+   "expect": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D06",
+   "desc": "shipping time draft with unique support",
+   "order": "A-1042",
+   "claim": "shipping_time",
+   "answer": "7 to 10 business days",
+   "positive": "P06",
+   "cited": [
+    "P06"
+   ],
+   "expect": "DRAFT_OK_FOR_HUMAN_REVIEW"
+  },
+  {
+   "id": "D07",
+   "desc": "warranty draft whose cited sources include an archived 6-month warranty passage outside the neighbour set",
+   "order": "A-1042",
+   "claim": "warranty",
+   "answer": "12 months",
+   "positive": "P07",
+   "cited": [
+    "P07",
+    "P11"
+   ],
+   "expect": "HOLD_FOR_HUMAN"
+  }
+ ]
+}

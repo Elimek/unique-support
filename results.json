@@ -1,0 +1,98 @@
+{
+ "k": 3,
+ "rows": [
+  {
+   "id": "U01",
+   "ok": true,
+   "answerability": true,
+   "unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U02",
+   "ok": true,
+   "answerability": true,
+   "unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U03",
+   "ok": true,
+   "answerability": true,
+   "unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U04",
+   "ok": true,
+   "answerability": false,
+   "unique": "REJECT_UNSUPPORTED"
+  },
+  {
+   "id": "U05",
+   "ok": true,
+   "answerability": true,
+   "unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U06",
+   "ok": true,
+   "answerability": true,
+   "unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U07",
+   "ok": true,
+   "answerability": true,
+   "unique": "ACCEPT_UNIQUE"
+  },
+  {
+   "id": "U08",
+   "ok": true,
+   "answerability": true,
+   "unique": "REJECT_NOT_UNIQUE"
+  },
+  {
+   "id": "U09",
+   "ok": true,
+   "answerability": true,
+   "unique": "HUMAN_REVIEW_CONFLICT"
+  },
+  {
+   "id": "D01",
+   "ok": true,
+   "gate": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D02",
+   "ok": true,
+   "gate": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D03",
+   "ok": true,
+   "gate": "DRAFT_OK_FOR_HUMAN_REVIEW"
+  },
+  {
+   "id": "D04",
+   "ok": true,
+   "gate": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D05",
+   "ok": true,
+   "gate": "HOLD_FOR_HUMAN"
+  },
+  {
+   "id": "D06",
+   "ok": true,
+   "gate": "DRAFT_OK_FOR_HUMAN_REVIEW"
+  },
+  {
+   "id": "D07",
+   "ok": true,
+   "gate": "HOLD_FOR_HUMAN"
+  }
+ ],
+ "pass": 9,
+ "dpass": 7,
+ "baseAccepted": 8,
+ "baseWrong": 4
+}
